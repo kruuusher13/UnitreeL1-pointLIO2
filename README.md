@@ -90,11 +90,6 @@ The core configuration is located in `src/point_lio_ros2/config/unitree_l1.yaml`
 
 **Result:** The system initializes correctly. However, drift occurs at **T+45s** when the robot rotates in a featureless corridor (Geometric Degeneracy).
 
-| Initialization | Drift Point | Trajectory |
-| --- | --- | --- |
-|  |  |  |
-| *Fig 6.1: Start* | *Fig 6.2: Drift* | *Fig 6.3: Path* |
-
 ---
 
 ### Phase 2: Debugging Experiments
@@ -105,15 +100,11 @@ The core configuration is located in `src/point_lio_ros2/config/unitree_l1.yaml`
 * **Change:** `filter_size_surf`: `0.1`  `0.5`.
 * **Outcome:** **Degraded**. The map became sparse ("blocky"), and the estimator drifted earlier because it couldn't track the small features on the corridor walls.
 
-*Figure 6.4: Sparse Map & Early Drift (Exp A).*
-
 #### Experiment B: Blind Spot / Self-Reflection
 
 * **Hypothesis:** The robot sees its own chassis. Filtering this out might improve velocity estimation.
 * **Change:** `blind`: `0.1`  `0.5`.
 * **Outcome:** **Neutral**. The map is cleaner (no "robot ghost"), but the corridor drift persisted. This confirms the drift is environmental, not due to self-reflection.
-
-*Figure 6.5: Clean Map (No Robot Body) (Exp B).*
 
 #### Experiment C: Extrinsic Necessity Test
 
@@ -137,7 +128,7 @@ The core configuration is located in `src/point_lio_ros2/config/unitree_l1.yaml`
 2. **Launch Algorithm (Terminal 1):**
 ```bash
 # For Mac/Foxglove (Visualization on Port 8765):
-ros2 launch point_lio demo_foxglove.launch.py
+ros2 launch point_lio bringup.launch.py
 
 # For Ubuntu/RViz (Standard View):
 ros2 launch point_lio submission.launch.py
@@ -152,7 +143,7 @@ docker exec -it $(docker ps -lq) bash
 source /entrypoint.sh
 
 # Play bag:
-ros2 bag play /root/bags/wfc_lidar_0
+ros2 bag play /root/bags/wfc_lidar --storage sqlite3 --read-ahead-queue-size 5000
 
 ```
 
