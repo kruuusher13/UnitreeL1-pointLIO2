@@ -1,4 +1,4 @@
-# PointLIO for Unitree Go2 (Dockerized)
+# PointLIO2 for Unitree L1 
 **Author:** Romir Malik
 
 ## Summary
